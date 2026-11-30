@@ -20,7 +20,7 @@
   ],
   "quality_scale": "silver",
   "requirements": [
-    "python-iwk==0.1.0"
+    "python-iwk==0.1.1"
   ],
-  "version": "0.1.2"
+  "version": "0.1.3"
 }
