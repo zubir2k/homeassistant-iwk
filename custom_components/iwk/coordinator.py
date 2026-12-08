@@ -9,6 +9,7 @@ from homeassistant.components.http.auth import async_sign_path
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers import issue_registry as ir
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from iwk import (
@@ -64,6 +65,7 @@ class IWKCoordinator(DataUpdateCoordinator[dict[str, IWKAccount]]):
         self.pdf_urls = urls
 
     async def _async_update_data(self) -> dict[str, IWKAccount]:
+        captcha_issue_id = f"captcha_failed_{self.entry_id}"
         try:
             if not self.client.profile:
                 await self.client.get_profile()
@@ -71,8 +73,18 @@ class IWKCoordinator(DataUpdateCoordinator[dict[str, IWKAccount]]):
         except IWKAuthError as err:
             raise ConfigEntryAuthFailed(str(err)) from err
         except IWKCaptchaError as err:
+            ir.async_create_issue(
+                self.hass,
+                DOMAIN,
+                captcha_issue_id,
+                is_fixable=False,
+                severity=ir.IssueSeverity.ERROR,
+                translation_key="captcha_failed",
+                translation_placeholders={"error": str(err)},
+            )
             raise UpdateFailed(f"reCAPTCHA failed: {err}") from err
         except IWKError as err:
             raise UpdateFailed(str(err)) from err
+        ir.async_delete_issue(self.hass, DOMAIN, captcha_issue_id)
         self._sign_pdf_urls(data)
         return data

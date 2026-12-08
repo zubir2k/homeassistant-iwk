@@ -129,5 +129,11 @@
     "min_payment": {
       "message": "Nothing to pay (IWK minimum is RM1.00)."
     }
+  },
+  "issues": {
+    "captcha_failed": {
+      "title": "IWK reCAPTCHA verification failed",
+      "description": "IWK rejected the reCAPTCHA token during polling ({error}). The integration will retry on the next scheduled update."
+    }
   }
 }

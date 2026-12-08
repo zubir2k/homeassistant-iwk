@@ -1,0 +1,139 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "IWK (Indah Water)",
+        "description": "Log masuk menggunakan akaun aplikasi / portal pelanggan IWK anda.",
+        "data": {
+          "username": "Nama pengguna atau e-mel",
+          "password": "Kata laluan",
+          "lang": "Bahasa"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Sahkan semula IWK",
+        "data": {
+          "password": "Kata laluan"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Nama pengguna atau kata laluan tidak sah.",
+      "captcha": "IWK menolak token reCAPTCHA. Semak log dan cuba lagi.",
+      "cannot_connect": "Tidak dapat menghubungi IWK."
+    },
+    "abort": {
+      "already_configured": "Akaun IWK ini telah pun dikonfigurasi.",
+      "reauth_successful": "Pengesahan semula berjaya."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Selang kemas kini (jam)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "amount_due": {
+        "name": "Jumlah perlu dibayar"
+      },
+      "bill_number": {
+        "name": "Nombor bil"
+      },
+      "ebill_status": {
+        "name": "Status eBil"
+      },
+      "last_bill_amount": {
+        "name": "Jumlah bil terakhir"
+      },
+      "last_bill_date": {
+        "name": "Tarikh bil terakhir"
+      },
+      "last_payment_amount": {
+        "name": "Jumlah bayaran terakhir"
+      },
+      "last_payment_date": {
+        "name": "Tarikh bayaran terakhir"
+      }
+    },
+    "binary_sensor": {
+      "payment_due": {
+        "name": "Bayaran perlu dijelaskan"
+      },
+      "ebill": {
+        "name": "Dilanggan eBil"
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Segar semula"
+      },
+      "subscribe_ebill": {
+        "name": "Langgan eBil"
+      }
+    }
+  },
+  "services": {
+    "refresh": {
+      "name": "Segar semula",
+      "description": "Segar semula semua akaun IWK sekarang."
+    },
+    "create_payment_link": {
+      "name": "Cipta pautan pembayaran",
+      "description": "Cipta prapesanan bil IWK dan pautan sekali guna ke halaman pembayaran eGHL.",
+      "fields": {
+        "san": {
+          "name": "No. akaun pembetungan",
+          "description": "SAN 11 digit."
+        },
+        "amount": {
+          "name": "Jumlah",
+          "description": "Lalai kepada jumlah yang perlu dibayar."
+        },
+        "email": {
+          "name": "E-mel resit",
+          "description": "Lalai kepada e-mel profil IWK anda."
+        }
+      }
+    },
+    "subscribe_ebill": {
+      "name": "Langgan eBil",
+      "description": "Eksperimental: langgan akaun ke eBil.",
+      "fields": {
+        "san": {
+          "name": "No. akaun pembetungan",
+          "description": "SAN 11 digit."
+        },
+        "ownership": {
+          "name": "Pemilikan",
+          "description": "Pemilik, Penyewa atau Lain-lain."
+        },
+        "channel": {
+          "name": "Saluran",
+          "description": "Saluran eBil, biasanya E-mel."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "account_not_found": {
+      "message": "Akaun IWK {san} tidak ditemui."
+    },
+    "email_required": {
+      "message": "E-mel diperlukan untuk resit."
+    },
+    "min_payment": {
+      "message": "Tiada bayaran diperlukan (minimum IWK ialah RM1.00)."
+    }
+  },
+  "issues": {
+    "captcha_failed": {
+      "title": "Pengesahan reCAPTCHA IWK gagal",
+      "description": "IWK menolak token reCAPTCHA semasa kemas kini ({error}). Integrasi akan cuba semula pada kemas kini berjadual seterusnya."
+    }
+  }
+}
