@@ -1,4 +1,4 @@
-![IndahWater](/custom_components/iwk/brand/logo.png)
+![IndahWater](/custom_components/iwk/brand/logo@2x.png)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-iwk?style=social)](https://github.com/zubir2k/homeassistant-iwk/stargazers)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
@@ -116,6 +116,12 @@ data:
 - **Secure Bill Proxy**: IWK bill URLs require valid session credentials. The integration transparently proxies PDF requests through an internal, signed URL (`/api/iwk/bill/...`) so you can view bill PDFs directly in Lovelace cards or automations securely.
 
 ---
+
+## 🗑️ Removal
+
+1. Go to **Settings > Devices & services**, select **Indah Water (IWK)**, open the three-dot menu on the entry, and click **Delete**.
+2. Open **HACS** (or **Settings > Marketplace** on HA 2026.11+), find **Indah Water (IWK)**, and select **Remove**.
+3. Restart Home Assistant.
 
 ## License
 
