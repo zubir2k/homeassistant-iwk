@@ -6,7 +6,7 @@ from homeassistant.data_entry_flow import FlowResultType
 from iwk import IWKAuthError, IWKCaptchaError, IWKError
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
-from custom_components.iwk.const import CONF_LANG, CONF_SCAN_INTERVAL, DOMAIN
+from custom_components.iwk.const import CONF_LANG, DOMAIN
 
 
 async def test_user_flow_success(hass, mock_client):
@@ -135,7 +135,7 @@ async def test_reauth_flow(hass, mock_client):
 
 
 async def test_options_flow(hass, mock_client):
-    """Test updating integration options (scan interval)."""
+    """Test updating integration options (language) without scan_interval."""
     entry = MockConfigEntry(
         domain=DOMAIN,
         unique_id="12345",
@@ -146,10 +146,11 @@ async def test_options_flow(hass, mock_client):
     result = await hass.config_entries.options.async_init(entry.entry_id)
     assert result["type"] is FlowResultType.FORM
     assert result["step_id"] == "init"
+    assert "scan_interval" not in result["data_schema"].schema
 
     result = await hass.config_entries.options.async_configure(
         result["flow_id"],
-        user_input={CONF_SCAN_INTERVAL: 12},
+        user_input={CONF_LANG: "my"},
     )
     assert result["type"] is FlowResultType.CREATE_ENTRY
-    assert entry.options[CONF_SCAN_INTERVAL] == 12
+    assert entry.options[CONF_LANG] == "my"

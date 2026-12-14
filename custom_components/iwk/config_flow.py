@@ -21,9 +21,7 @@ from iwk import IWKAuthError, IWKCaptchaError, IWKClient, IWKError
 
 from .const import (
     CONF_LANG,
-    CONF_SCAN_INTERVAL,
     DEFAULT_LANG,
-    DEFAULT_SCAN_INTERVAL_HOURS,
     DOMAIN,
 )
 
@@ -118,16 +116,14 @@ class IWKOptionsFlow(OptionsFlow):
     ) -> ConfigFlowResult:
         if user_input is not None:
             return self.async_create_entry(data=user_input)
-        cur = self.config_entry.options.get(
-            CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_HOURS
+        cur_lang = self.config_entry.options.get(
+            CONF_LANG, self.config_entry.data.get(CONF_LANG, DEFAULT_LANG)
         )
         return self.async_show_form(
             step_id="init",
             data_schema=vol.Schema(
                 {
-                    vol.Required(CONF_SCAN_INTERVAL, default=cur): vol.All(
-                        vol.Coerce(int), vol.Range(min=1, max=48)
-                    )
+                    vol.Optional(CONF_LANG, default=cur_lang): vol.In(["en", "my"]),
                 }
             ),
         )

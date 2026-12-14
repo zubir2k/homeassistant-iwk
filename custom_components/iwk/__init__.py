@@ -56,7 +56,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: IWKConfigEntry) -> bool:
         username=entry.data[CONF_USERNAME],
         password=entry.data[CONF_PASSWORD],
         session=session,
-        lang=entry.data.get(CONF_LANG, DEFAULT_LANG),
+        lang=entry.options.get(CONF_LANG, entry.data.get(CONF_LANG, DEFAULT_LANG)),
     )
     coordinator = IWKCoordinator(hass, entry, client)
     await coordinator.async_config_entry_first_refresh()

@@ -20,7 +20,7 @@ from iwk import (
     IWKError,
 )
 
-from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_HOURS, DOMAIN
+from .const import DEFAULT_SCAN_INTERVAL_HOURS, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -33,12 +33,11 @@ class IWKCoordinator(DataUpdateCoordinator[dict[str, IWKAccount]]):
     def __init__(
         self, hass: HomeAssistant, entry: ConfigEntry, client: IWKClient
     ) -> None:
-        hours = entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_HOURS)
         super().__init__(
             hass,
             _LOGGER,
             name=DOMAIN,
-            update_interval=timedelta(hours=hours),
+            update_interval=timedelta(hours=DEFAULT_SCAN_INTERVAL_HOURS),
             config_entry=entry,
         )
         self.client = client
