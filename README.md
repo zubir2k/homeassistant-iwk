@@ -1,4 +1,4 @@
-![IndahWater](/custom_components/iwk/brand/logo@2x.png)
+![IndahWater](/custom_components/iwk/brand/logo.png)
 
 [![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-iwk?style=social)](https://github.com/zubir2k/homeassistant-iwk/stargazers)
 [![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
