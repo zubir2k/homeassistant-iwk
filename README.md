@@ -1,10 +1,10 @@
 ![IndahWater](/custom_components/iwk/brand/logo.png)
 
-[![GitHub Repo stars](https://img.shields.io/github/stars/zubir2k/homeassistant-iwk?style=social)](https://github.com/zubir2k/homeassistant-iwk/stargazers)
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://github.com/hacs/default)
-[![hacs_badge](https://img.shields.io/badge/HACS-Integration-41BDF5.svg)](https://github.com/hacs/integration)
-[![Buy](https://img.shields.io/badge/Belanja-Coffee-yellow.svg)](https://zubirco.de/buymecoffee)
-[![GitHub Release](https://img.shields.io/github/release/zubir2k/homeassistant-iwk.svg)](https://github.com/zubir2k/homeassistant-iwk/releases/)
+[![GitHub Repo stars](https://raw.githubusercontent.com/zubir2k/homeassistant-iwk/badges/stars.svg)](https://github.com/zubir2k/homeassistant-iwk/stargazers)
+[![hacs_badge](https://raw.githubusercontent.com/zubir2k/homeassistant-iwk/badges/hacs-default.svg)](https://github.com/hacs/default)
+[![hacs_badge](https://raw.githubusercontent.com/zubir2k/homeassistant-iwk/badges/hacs-integration.svg)](https://github.com/hacs/integration)
+[![Buy](https://raw.githubusercontent.com/zubir2k/homeassistant-iwk/badges/belanja-coffee.svg)](https://zubirco.de/buymecoffee)
+[![GitHub Release](https://raw.githubusercontent.com/zubir2k/homeassistant-iwk/badges/release.svg)](https://github.com/zubir2k/homeassistant-iwk/releases/)
 
 An **unofficial**, community-built Home Assistant custom integration for [Indah Water Konsortium (IWK)](https://www.iwk.com.my) sewerage accounts. Monitor outstanding balances, bill history, payments, and view bill PDFs directly inside Home Assistant.
 
