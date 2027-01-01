@@ -123,6 +123,16 @@ data:
 2. Open **HACS** (or **Settings > Marketplace** on HA 2026.11+), find **Indah Water (IWK)**, and select **Remove**.
 3. Restart Home Assistant.
 
+## 📢 Join us
+
+<a href="https://home-assistant.my">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://home-assistant.my/badge/ha-malaysia-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://home-assistant.my/badge/ha-malaysia.png">
+    <img alt="Home Assistant Malaysia" src="https://home-assistant.my/badge/ha-malaysia.png" width="240">
+  </picture>
+</a>
+
 ## License
 
 This project is licensed under the [MIT License](LICENSE).
